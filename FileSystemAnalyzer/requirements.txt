@@ -1,0 +1,10 @@
+# File System Analyzer uses Python 3's standard library only.
+# No external third-party packages are required.
+# Standard library modules used:
+# - tkinter / tkinter.ttk (GUI)
+# - os, pathlib, stat (File system & metadata APIs)
+# - shutil (Disk usage statistics)
+# - datetime (Timestamp formatting)
+# - hashlib (SHA-256 duplicate detection)
+# - csv (Report export)
+# - threading, queue (Responsive background scans)

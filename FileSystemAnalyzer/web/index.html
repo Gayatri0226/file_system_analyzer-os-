@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File System Analyzer - Smart Storage Analysis &amp; File Management</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- ================================================================
+       SCREEN 1: WELCOME / LANDING PAGE
+       ================================================================ -->
+  <section id="welcomeScreen" class="welcome-screen" aria-label="Welcome Landing Page">
+    <header class="welcome-header">
+      <div class="brand-lockup">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="9" fill="#1E3A8A" />
+            <path d="M9 13.5C9 12.12 10.12 11 11.5 11H15.8L17.8 13.2H24.5C25.88 13.2 27 14.32 27 15.7V23.5C27 24.88 25.88 26 24.5 26H11.5C10.12 26 9 24.88 9 23.5V13.5Z" stroke="#FFFFFF" stroke-width="1.9" stroke-linejoin="round" />
+            <circle cx="20.5" cy="19.5" r="2.8" stroke="#93C5FD" stroke-width="1.8" />
+            <path d="M22.6 21.6L24.6 23.6" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <span class="header-brand-text">File System Analyzer</span>
+      </div>
+      <div class="readonly-badge">
+        <span class="status-dot"></span>
+        Read-Only Safe Analysis
+      </div>
+    </header>
+
+    <main class="welcome-main">
+      <div class="welcome-grid">
+        <!-- Left Hero Copy -->
+        <div class="welcome-copy">
+          <span class="welcome-eyebrow">Operating System Storage Utility</span>
+          <h1 class="welcome-title">FILE SYSTEM ANALYZER</h1>
+          <p class="welcome-subtitle">Smart Storage Analysis &amp; File Management</p>
+          <p class="welcome-intro">
+            A clean, read-only desktop utility built on core Operating System APIs to help you analyze folders and files,
+            identify duplicate content using SHA-256 hashing, monitor storage usage across drives, and understand disk consumption.
+          </p>
+
+          <div class="welcome-cta-row">
+            <button id="getStartedBtn" class="btn btn-primary btn-lg" type="button">
+              GET STARTED
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 10h10M11 6l4 4-4 4" />
+              </svg>
+            </button>
+            <button id="exploreFeaturesBtn" class="btn btn-outline btn-lg" type="button">
+              EXPLORE FEATURES
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Vector Illustration -->
+        <div class="welcome-visual" aria-hidden="true">
+          <div class="illustration-card">
+            <svg viewBox="0 0 420 310" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+              <!-- Outer Window Frame -->
+              <rect x="14" y="16" width="392" height="278" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+              <rect x="14" y="16" width="392" height="40" rx="16" fill="#0F172A" />
+              <rect x="14" y="42" width="392" height="14" fill="#0F172A" />
+              <circle cx="38" cy="36" r="5" fill="#475569" />
+              <circle cx="56" cy="36" r="5" fill="#475569" />
+              <circle cx="74" cy="36" r="5" fill="#3B82F6" />
+              <rect x="128" y="29" width="164" height="14" rx="7" fill="#1E293B" />
+
+              <!-- Left Sidebar Preview -->
+              <rect x="28" y="72" width="84" height="206" rx="10" fill="#F1F5F9" />
+              <rect x="38" y="86" width="64" height="18" rx="6" fill="#2563EB" />
+              <rect x="38" y="114" width="58" height="12" rx="5" fill="#CBD5E1" />
+              <rect x="38" y="136" width="52" height="12" rx="5" fill="#CBD5E1" />
+              <rect x="38" y="158" width="60" height="12" rx="5" fill="#CBD5E1" />
+              <rect x="38" y="180" width="48" height="12" rx="5" fill="#CBD5E1" />
+
+              <!-- Summary Cards Row -->
+              <rect x="126" y="72" width="82" height="54" rx="9" fill="#EFF6FF" stroke="#BFDBFE" />
+              <rect x="136" y="84" width="36" height="8" rx="4" fill="#93C5FD" />
+              <rect x="136" y="100" width="54" height="12" rx="5" fill="#1E3A8A" />
+
+              <rect x="218" y="72" width="82" height="54" rx="9" fill="#F8FAFC" stroke="#E2E8F0" />
+              <rect x="228" y="84" width="42" height="8" rx="4" fill="#CBD5E1" />
+              <rect x="228" y="100" width="48" height="12" rx="5" fill="#0F172A" />
+
+              <rect x="310" y="72" width="82" height="54" rx="9" fill="#F8FAFC" stroke="#E2E8F0" />
+              <rect x="320" y="84" width="38" height="8" rx="4" fill="#CBD5E1" />
+              <rect x="320" y="100" width="50" height="12" rx="5" fill="#2563EB" />
+
+              <!-- Donut Analytics Card -->
+              <rect x="126" y="138" width="128" height="140" rx="10" fill="#F8FAFC" stroke="#E2E8F0" />
+              <circle cx="190" cy="202" r="34" stroke="#E2E8F0" stroke-width="12" />
+              <circle cx="190" cy="202" r="34" stroke="#2563EB" stroke-width="12" stroke-dasharray="115 214" stroke-linecap="round" transform="rotate(-90 190 202)" />
+              <circle cx="190" cy="202" r="34" stroke="#60A5FA" stroke-width="12" stroke-dasharray="55 214" stroke-dashoffset="-120" stroke-linecap="round" transform="rotate(-90 190 202)" />
+              <rect x="150" y="252" width="80" height="9" rx="4.5" fill="#CBD5E1" />
+
+              <!-- Folder Storage Bars Card -->
+              <rect x="266" y="138" width="126" height="140" rx="10" fill="#F8FAFC" stroke="#E2E8F0" />
+              <path d="M280 156C280 153.8 281.8 152 284 152H292L295 155H305C307.2 155 309 156.8 309 159V168C309 170.2 307.2 172 305 172H284C281.8 172 280 170.2 280 168V156Z" fill="#2563EB" />
+              <rect x="316" y="158" width="60" height="8" rx="4" fill="#94A3B8" />
+
+              <rect x="280" y="186" width="96" height="10" rx="5" fill="#E2E8F0" />
+              <rect x="280" y="186" width="76" height="10" rx="5" fill="#2563EB" />
+              <rect x="280" y="208" width="96" height="10" rx="5" fill="#E2E8F0" />
+              <rect x="280" y="208" width="58" height="10" rx="5" fill="#3B82F6" />
+              <rect x="280" y="230" width="96" height="10" rx="5" fill="#E2E8F0" />
+              <rect x="280" y="230" width="40" height="10" rx="5" fill="#60A5FA" />
+              <rect x="280" y="252" width="96" height="10" rx="5" fill="#E2E8F0" />
+              <rect x="280" y="252" width="26" height="10" rx="5" fill="#93C5FD" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible / Scrollable Features Showcase -->
+      <section id="featuresSection" class="features-section hidden" aria-label="Application Features">
+        <div class="features-header">
+          <h2>Key Storage &amp; Analysis Capabilities</h2>
+          <p>Dedicated tools organized cleanly across separate workspace pages.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3>Largest Files Finder</h3>
+            <p>Locate the top 20 space-consuming files across a folder or all fixed drives.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Duplicate Detection</h3>
+            <p>Identify identical files by SHA-256 content hash and see potential savings safely.</p>
+          </div>
+          <div class="feature-card">
+            <h3>File Type Statistics</h3>
+            <p>Break down Images, Videos, Documents, Audio, Archives, and Others with charts.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Folder-wise Storage</h3>
+            <p>Measure recursive directory sizes and rank folders from largest to smallest.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Disk Usage Analysis</h3>
+            <p>Inspect drive capacity, used space, free space, and utilization percentages.</p>
+          </div>
+          <div class="feature-card">
+            <h3>CSV Reports &amp; Explorer</h3>
+            <p>Browse metadata &amp; OS permissions and export structured CSV reports anytime.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="welcome-footer">
+      <span>File System Analyzer &bull; Version 2.0</span>
+      <span>Operating System Mini Project &bull; Strictly Read-Only</span>
+    </footer>
+  </section>
+
+  <!-- ================================================================
+       SCREEN 2: MAIN DASHBOARD (SIDEBAR + SEPARATE FEATURE PAGES)
+       ================================================================ -->
+  <div id="dashboardShell" class="dashboard-shell hidden" aria-label="Main Dashboard">
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Dashboard Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-icon brand-icon-sm" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="9" fill="#2563EB" />
+            <path d="M9 13.5C9 12.12 10.12 11 11.5 11H15.8L17.8 13.2H24.5C25.88 13.2 27 14.32 27 15.7V23.5C27 24.88 25.88 26 24.5 26H11.5C10.12 26 9 24.88 9 23.5V13.5Z" stroke="#FFFFFF" stroke-width="1.9" stroke-linejoin="round" />
+            <circle cx="20.5" cy="19.5" r="2.8" stroke="#DBEAFE" stroke-width="1.8" />
+            <path d="M22.6 21.6L24.6 23.6" stroke="#DBEAFE" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="sidebar-title">File System Analyzer</div>
+          <div class="sidebar-sub">Storage Analytics</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="overviewPage" type="button">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-page="scanPage" type="button">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="9" r="5.5"/><path stroke-linecap="round" d="M13.5 13.5L17 17"/></svg>
+          <span>Scan Files</span>
+        </button>
+        <button class="nav-item" data-page="explorerPage" type="button">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linejoin="round" d="M3 5.5A1.5 1.5 0 014.5 4h3.2l1.6 1.8h6.2A1.5 1.5 0 0117 7.3v7.2a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 013 14.5v-9z"/></svg>
+          <span>File Explorer</span>
+        </button>
+        <button class="nav-item" data-page="largestPage" type="button">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M4 15V9m6 6V4m6 11v-7"/></svg>
+          <span>Largest Files Finder</span>
+        </button>
+        <button class="nav-item" data-page="duplicatesPage" type="button">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="8" height="9" rx="1.5"/><path d="M8 16h6.5A1.5 1.5 0 0016 14.5V7"/></svg>
+          <span>Duplicate File Detection</span>
+        </button>
+        <button class="nav-item" data-page="typesPage" type="button">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.5"/><path stroke-linejoin="round" d="M10 3.5V10l4.6 4.6"/></svg>
+          <span>File Type Statistics</span>
+        </button>
+        <button class="nav-item" data-page="foldersPage" type="button">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" d="M4 5h12M4 10h9M4 15h6"/></svg>
+          <span>Folder-wise Storage Analysis</span>
+        </button>
+        <button class="nav-item" data-page="diskPage" type="button">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="14" height="5" rx="1.5"/><rect x="3" y="11" width="14" height="5" rx="1.5"/></svg>
+          <span>Disk Usage Analysis</span>
+        </button>
+        <button class="nav-item" data-page="reportsPage" type="button">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linejoin="round" d="M6 3h6l4 4v10a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1z"/><path stroke-linecap="round" d="M8 11h4M8 14h4"/></svg>
+          <span>Reports</span>
+        </button>
+        <button class="nav-item" data-page="settingsPage" type="button">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="2.8"/><path stroke-linecap="round" d="M10 3v1.8M10 15.2V17M3 10h1.8M15.2 10H17M5.1 5.1l1.3 1.3M13.6 13.6l1.3 1.3M14.9 5.1l-1.3 1.3M6.4 13.6l-1.3 1.3"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="backToWelcomeBtn" class="btn btn-sidebar-ghost" type="button">
+          &larr; Welcome Screen
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Column -->
+    <div class="main-column">
+      <!-- Top Context Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="btn btn-icon-box" type="button" aria-label="Toggle Menu">&#9776;</button>
+          <div>
+            <h2 id="pageHeading" class="page-heading">Overview</h2>
+            <p id="pageSubheading" class="page-subheading">Summary of your current file system and storage analysis.</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="active-dir-badge" id="activeDirBadge" title="Active Directory">
+            <span class="badge-label">Target:</span>
+            <span id="activeDirText" class="badge-path">Loading...</span>
+          </div>
+          <button id="backToOverviewBtn" class="btn btn-outline hidden" type="button">Back to Overview</button>
+        </div>
+      </header>
+
+      <!-- Global Background Scan Bar (shown whenever a scan is running) -->
+      <div id="globalScanBar" class="scan-progress-bar hidden" aria-live="polite">
+        <div class="scan-progress-meta">
+          <div class="scan-progress-title">
+            <span class="spinner" aria-hidden="true"></span>
+            <strong id="globalScanPhase">Scanning...</strong>
+            <span id="globalScanCounts" class="muted-text"></span>
+          </div>
+          <div class="scan-progress-actions">
+            <span id="globalScanElapsed" class="muted-text">0.0s</span>
+            <button id="globalCancelScanBtn" class="btn btn-sm btn-danger" type="button">Cancel Scan</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-indeterminate"></div>
+        </div>
+      </div>
+
+      <!-- Page Viewport (Only ONE page active at a time) -->
+      <main class="page-viewport">
+
+        <!-- PAGE 1: OVERVIEW -->
+        <section id="overviewPage" class="dash-page active" aria-label="Overview">
+          <div class="summary-cards-grid">
+            <article class="summary-card">
+              <span class="summary-label">Total Files Scanned</span>
+              <strong id="ovFiles" class="summary-value">—</strong>
+              <span id="ovFilesNote" class="summary-note">Pending scan</span>
+            </article>
+            <article class="summary-card">
+              <span class="summary-label">Total Folders Scanned</span>
+              <strong id="ovFolders" class="summary-value">—</strong>
+              <span id="ovFoldersNote" class="summary-note">Subdirectories</span>
+            </article>
+            <article class="summary-card">
+              <span class="summary-label">Total Storage Analyzed</span>
+              <strong id="ovStorage" class="summary-value">—</strong>
+              <span id="ovStorageNote" class="summary-note">Logical size</span>
+            </article>
+            <article class="summary-card summary-card-accent">
+              <span class="summary-label">Duplicate Files Found</span>
+              <strong id="ovDuplicates" class="summary-value">—</strong>
+              <span id="ovDuplicatesNote" class="summary-note">SHA-256 matches</span>
+            </article>
+            <article class="summary-card">
+              <span class="summary-label">Available Disk Space</span>
+              <strong id="ovFreeDisk" class="summary-value">—</strong>
+              <span id="ovFreeDiskNote" class="summary-note">Drive capacity</span>
+            </article>
+          </div>
+
+          <div class="overview-charts-grid">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Storage Distribution by File Type</h3>
+                  <p class="muted-text">Breakdown of storage space across file categories</p>
+                </div>
+                <button class="btn btn-sm" type="button" data-goto-page="typesPage">View Details</button>
+              </div>
+              <div class="overview-viz">
+                <div id="ovDonutChart" class="donut-box"></div>
+                <div id="ovCategoryBars" class="bars-stack"></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Top Folders by Storage</h3>
+                  <p class="muted-text">Folders using the most storage in the selected directory</p>
+                </div>
+                <button class="btn btn-sm" type="button" data-goto-page="foldersPage">View All</button>
+              </div>
+              <div id="ovFolderBars" class="bars-stack"></div>
+            </article>
+          </div>
+
+          <div class="card overview-actions-card">
+            <div class="overview-actions-copy">
+              <h3>Ready to inspect another folder?</h3>
+              <p class="muted-text">Choose a directory on the Scan Files page to refresh all analytics, or explore individual tools from the sidebar.</p>
+            </div>
+            <div class="inline-actions">
+              <button class="btn btn-primary" type="button" data-goto-page="scanPage">Go to Scan Files</button>
+              <button class="btn" type="button" data-goto-page="largestPage">View Top 20 Largest Files</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 2: SCAN FILES -->
+        <section id="scanPage" class="dash-page" aria-label="Scan Files">
+          <div class="card">
+            <h3>Select Directory to Scan</h3>
+            <p class="muted-text">Choose any folder on your computer to run a read-only OS storage scan. Existing files are never modified.</p>
+
+            <div class="scan-input-row">
+              <button id="scanBrowseBtn" class="btn" type="button">Browse Folder</button>
+              <input id="scanPathInput" class="text-input" type="text" placeholder="Select or enter folder path..." aria-label="Folder path to scan" />
+              <button id="startScanBtn" class="btn btn-primary" type="button">Scan</button>
+            </div>
+
+            <div class="quick-row">
+              <span class="muted-text"><strong>Quick Locations:</strong></span>
+              <div id="scanQuickChips" class="chips-wrap"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Scan Status &amp; Progress</h3>
+              <span id="scanStatusBadge" class="status-pill">Ready</span>
+            </div>
+            <div class="progress-track">
+              <div id="scanPageProgressFill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+            <p id="scanPageStatusText" class="muted-text">Select a folder and click Scan to begin analysis.</p>
+
+            <div class="scan-results-grid">
+              <div class="mini-stat"><span>Files Scanned</span><strong id="scanResFiles">—</strong></div>
+              <div class="mini-stat"><span>Folders Scanned</span><strong id="scanResFolders">—</strong></div>
+              <div class="mini-stat"><span>Storage Analyzed</span><strong id="scanResBytes">—</strong></div>
+              <div class="mini-stat"><span>Duplicate Groups</span><strong id="scanResDups">—</strong></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Permission Errors &amp; Inaccessible Folders</h3>
+                <p class="muted-text">Protected system folders or locked files are safely skipped and recorded below.</p>
+              </div>
+              <span id="scanWarnCountBadge" class="status-pill">0 Warnings</span>
+            </div>
+            <div id="scanWarningsContainer" class="warnings-box">
+              <p class="muted-text">No permission warnings reported.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 3: FILE EXPLORER -->
+        <section id="explorerPage" class="dash-page" aria-label="File Explorer">
+          <div class="card toolbar-card">
+            <div class="toolbar-row">
+              <div class="toolbar-group">
+                <input id="expSearchQuery" class="text-input input-sm" type="text" placeholder="Search name or *.ext" />
+                <input id="expSearchExt" class="text-input input-xs" type="text" placeholder=".pdf" />
+                <label class="check-label">
+                  <input id="expSearchRecursive" type="checkbox" checked />
+                  <span>Subfolders</span>
+                </label>
+                <button id="expSearchBtn" class="btn btn-primary" type="button">Search</button>
+                <button id="expClearBtn" class="btn" type="button">Clear</button>
+              </div>
+
+              <div class="toolbar-group">
+                <select id="expSortBy" class="select-input" aria-label="Sort By">
+                  <option value="Name">Name</option>
+                  <option value="File Size">File Size</option>
+                  <option value="Modification Date">Modification Date</option>
+                  <option value="File Type">File Type</option>
+                </select>
+                <select id="expSortOrder" class="select-input" aria-label="Sort Order">
+                  <option value="Ascending">Ascending</option>
+                  <option value="Descending">Descending</option>
+                </select>
+                <label class="check-label">
+                  <input id="expFoldersFirst" type="checkbox" checked />
+                  <span>Folders First</span>
+                </label>
+              </div>
+            </div>
+            <div id="explorerStatusLine" class="muted-text">Showing contents of the selected folder.</div>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-scroll">
+              <table class="data-table" id="explorerTable">
+                <thead>
+                  <tr>
+                    <th class="sortable" data-sort="Name">File Name</th>
+                    <th class="sortable" data-sort="File Type">Type</th>
+                    <th class="sortable align-right" data-sort="File Size">Size</th>
+                    <th class="sortable" data-sort="Modification Date">Modified Date</th>
+                    <th class="align-center">Permissions</th>
+                  </tr>
+                </thead>
+                <tbody id="explorerTbody"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span class="muted-text">Double-click any row to inspect OS metadata and permissions.</span>
+              <div class="inline-actions">
+                <button id="expInspectBtn" class="btn" type="button">Inspect Details</button>
+                <button id="expOpenFolderBtn" class="btn" type="button">Open Containing Folder</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 4: LARGEST FILES FINDER -->
+        <section id="largestPage" class="dash-page" aria-label="Largest Files Finder">
+          <div class="card toolbar-card">
+            <div class="toolbar-row">
+              <div class="toolbar-group">
+                <label class="field-inline">
+                  <span>Scope:</span>
+                  <select id="largestScope" class="select-input">
+                    <option value="folder">Selected Folder</option>
+                    <option value="pc">Entire PC (All Fixed Drives)</option>
+                  </select>
+                </label>
+                <button id="findLargestBtn" class="btn btn-primary" type="button">Find Top 20 Largest Files</button>
+              </div>
+              <div class="inline-actions">
+                <button id="largestInspectBtn" class="btn" type="button">Inspect Details</button>
+                <button id="largestOpenBtn" class="btn" type="button">Open Location</button>
+              </div>
+            </div>
+            <div id="largestNote" class="muted-text">Displays the top 20 largest files arranged in descending order of size.</div>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="align-center">#</th>
+                    <th>File Name</th>
+                    <th>Location</th>
+                    <th class="align-right">Size</th>
+                  </tr>
+                </thead>
+                <tbody id="largestTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 5: DUPLICATE FILE DETECTION -->
+        <section id="duplicatesPage" class="dash-page" aria-label="Duplicate File Detection">
+          <div class="card toolbar-card">
+            <div class="toolbar-row">
+              <div class="toolbar-group">
+                <button id="scanDuplicatesBtn" class="btn btn-primary" type="button">Scan for Duplicates</button>
+                <label class="check-label">
+                  <input id="dupExcludeEmptyChk" type="checkbox" checked />
+                  <span>Exclude 0-byte empty files</span>
+                </label>
+              </div>
+              <span class="readonly-note">Read-only SHA-256 detection — no files are deleted automatically.</span>
+            </div>
+          </div>
+
+          <div class="summary-cards-grid summary-cards-3">
+            <article class="summary-card">
+              <span class="summary-label">Duplicate Groups</span>
+              <strong id="dupGroupsVal" class="summary-value">0</strong>
+            </article>
+            <article class="summary-card">
+              <span class="summary-label">Duplicate Files</span>
+              <strong id="dupFilesVal" class="summary-value">0</strong>
+            </article>
+            <article class="summary-card summary-card-accent">
+              <span class="summary-label">Potential Storage Savings</span>
+              <strong id="dupSavingsVal" class="summary-value">0 Bytes</strong>
+            </article>
+          </div>
+
+          <div id="dupGroupsContainer" class="dup-groups-list">
+            <div class="card"><p class="muted-text">Click "Scan for Duplicates" to analyze identical files by SHA-256 content hash.</p></div>
+          </div>
+        </section>
+
+        <!-- PAGE 6: FILE TYPE STATISTICS -->
+        <section id="typesPage" class="dash-page" aria-label="File Type Statistics">
+          <div class="card toolbar-card">
+            <div class="toolbar-row">
+              <div class="toolbar-group">
+                <label class="check-label">
+                  <input id="typesRecursiveChk" type="checkbox" checked />
+                  <span>Include Subfolders</span>
+                </label>
+                <button id="runTypesBtn" class="btn btn-primary" type="button">Analyze File Types</button>
+              </div>
+              <span class="muted-text">Categories: Images, Videos, Documents, Audio, Archives, Others</span>
+            </div>
+          </div>
+
+          <div class="overview-charts-grid">
+            <div class="card">
+              <h3>Storage Used by Category</h3>
+              <div class="overview-viz">
+                <div id="typesPieChart" class="donut-box"></div>
+                <div id="typesStorageBars" class="bars-stack"></div>
+              </div>
+            </div>
+            <div class="card">
+              <h3>File Count by Category</h3>
+              <div id="typesCountBars" class="bars-stack"></div>
+            </div>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th class="align-right">File Count</th>
+                    <th class="align-right">Count Share</th>
+                    <th class="align-right">Total Storage Used</th>
+                    <th class="align-right">Storage Share</th>
+                  </tr>
+                </thead>
+                <tbody id="typesTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 7: FOLDER-WISE STORAGE ANALYSIS -->
+        <section id="foldersPage" class="dash-page" aria-label="Folder-wise Storage Analysis">
+          <div class="card toolbar-card">
+            <div class="toolbar-row">
+              <div class="toolbar-group">
+                <button id="runFolderStorageBtn" class="btn btn-primary" type="button">Analyze Folder Sizes</button>
+                <span id="foldersSummaryText" class="muted-text">Ranks folders from largest to smallest by recursive size.</span>
+              </div>
+              <div class="inline-actions">
+                <button id="foldersDrillBtn" class="btn" type="button">Scan Selected Folder</button>
+                <button id="foldersOpenBtn" class="btn" type="button">Open in Explorer</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="folder-split-grid">
+            <div class="card">
+              <h3>Storage Consumption Bar Chart</h3>
+              <div id="foldersBarChart" class="bars-stack"></div>
+            </div>
+            <div class="card table-card">
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="align-center">#</th>
+                      <th>Folder Name</th>
+                      <th class="align-right">Total Size</th>
+                      <th class="align-right">Share</th>
+                      <th class="align-right">Files</th>
+                    </tr>
+                  </thead>
+                  <tbody id="foldersTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 8: DISK USAGE ANALYSIS -->
+        <section id="diskPage" class="dash-page" aria-label="Disk Usage Analysis">
+          <div class="card toolbar-card">
+            <div class="toolbar-row">
+              <div class="toolbar-group">
+                <label class="field-inline">
+                  <span>Select Drive:</span>
+                  <select id="diskDriveSelect" class="select-input"></select>
+                </label>
+                <button id="refreshDiskPageBtn" class="btn btn-primary" type="button">Refresh Disk Stats</button>
+              </div>
+              <span class="muted-text">Powered by Python <code>shutil.disk_usage()</code></span>
+            </div>
+          </div>
+
+          <div class="disk-hero-grid">
+            <div class="card disk-gauge-card">
+              <h3>Storage Utilization</h3>
+              <div id="diskGaugeChart" class="donut-box donut-lg"></div>
+              <div class="disk-bar-wrap">
+                <div class="progress-track progress-track-lg">
+                  <div id="diskUsedBarFill" class="progress-fill" style="width: 0%;"></div>
+                </div>
+                <div class="disk-legend">
+                  <span id="diskLegendUsed">Used: —</span>
+                  <span id="diskLegendFree">Free: —</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary-cards-grid summary-cards-2x2">
+              <article class="summary-card">
+                <span class="summary-label">Total Disk Space</span>
+                <strong id="diskTotalVal" class="summary-value">—</strong>
+                <span id="diskDriveLabel" class="summary-note">Drive —</span>
+              </article>
+              <article class="summary-card">
+                <span class="summary-label">Used Disk Space</span>
+                <strong id="diskUsedVal" class="summary-value">—</strong>
+                <span class="summary-note">Allocated storage</span>
+              </article>
+              <article class="summary-card">
+                <span class="summary-label">Free Disk Space</span>
+                <strong id="diskFreeVal" class="summary-value">—</strong>
+                <span class="summary-note">Available capacity</span>
+              </article>
+              <article class="summary-card summary-card-accent">
+                <span class="summary-label">Storage Usage Percentage</span>
+                <strong id="diskPctVal" class="summary-value">—</strong>
+                <span id="diskFreePctNote" class="summary-note">— free</span>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 9: REPORTS -->
+        <section id="reportsPage" class="dash-page" aria-label="Reports">
+          <div class="card">
+            <h3>Generate &amp; Export CSV Reports</h3>
+            <p class="muted-text">Select a report category below to generate and download a UTF-8 CSV report for the active folder.</p>
+            <div id="reportStatusBanner" class="report-status hidden" aria-live="polite"></div>
+          </div>
+
+          <div class="reports-grid">
+            <article class="card report-card">
+              <h4>File Explorer Listing</h4>
+              <p class="muted-text">Exports files and folders from the current directory (or active search) with size, modified date, permissions, and path.</p>
+              <button class="btn btn-primary report-export-btn" data-report="explorer" type="button">Export Explorer CSV</button>
+            </article>
+            <article class="card report-card">
+              <h4>Top 20 Largest Files Report</h4>
+              <p class="muted-text">Exports the top 20 largest files ranked by byte size with modified dates and full locations.</p>
+              <button class="btn btn-primary report-export-btn" data-report="largest" type="button">Export Largest Files CSV</button>
+            </article>
+            <article class="card report-card">
+              <h4>Duplicate Files &amp; Savings Report</h4>
+              <p class="muted-text">Exports SHA-256 duplicate groups, file hashes, sizes, and potential storage savings per group.</p>
+              <button class="btn btn-primary report-export-btn" data-report="duplicates" type="button">Export Duplicates CSV</button>
+            </article>
+            <article class="card report-card">
+              <h4>Folder-wise Storage Report</h4>
+              <p class="muted-text">Exports recursive folder sizes, percentage shares, file counts, and subdirectory counts.</p>
+              <button class="btn btn-primary report-export-btn" data-report="folders" type="button">Export Folder Storage CSV</button>
+            </article>
+            <article class="card report-card">
+              <h4>File Type Statistics Report</h4>
+              <p class="muted-text">Exports file counts and total storage used across Images, Videos, Documents, Audio, Archives, and Others.</p>
+              <button class="btn btn-primary report-export-btn" data-report="categories" type="button">Export File Types CSV</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- PAGE 10: SETTINGS -->
+        <section id="settingsPage" class="dash-page" aria-label="Settings">
+          <div class="settings-grid">
+            <div class="card">
+              <h3>Appearance &amp; Theme</h3>
+              <p class="muted-text">Choose your preferred color theme across both the Welcome page and Dashboard.</p>
+              <div class="setting-row">
+                <span>Theme Preference</span>
+                <div class="theme-switch" role="group" aria-label="Theme Preference">
+                  <button id="themeLightBtn" class="theme-opt active" type="button" aria-pressed="true">Light Mode</button>
+                  <button id="themeDarkBtn" class="theme-opt" type="button" aria-pressed="false">Dark Mode</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Analysis Preferences</h3>
+              <p class="muted-text">Configure default options used when scanning storage.</p>
+              <div class="setting-row">
+                <span>Exclude 0-byte empty files in duplicate scans</span>
+                <input id="settingsExcludeEmpty" type="checkbox" checked />
+              </div>
+              <div class="setting-row">
+                <span>Default folder path</span>
+                <code id="settingsDefaultPath" class="code-path">—</code>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Application Information</h3>
+              <dl class="info-dl">
+                <dt>Application Name</dt><dd>File System Analyzer</dd>
+                <dt>Version</dt><dd>2.0 (OS Mini Project)</dd>
+                <dt>Safety Mode</dt><dd>Strictly Read-Only (no delete/modify operations)</dd>
+                <dt>OS APIs Used</dt><dd><code>os.walk</code>, <code>os.scandir</code>, <code>os.lstat</code>, <code>os.access</code>, <code>shutil.disk_usage</code>, <code>hashlib.sha256</code></dd>
+                <dt>Web Server</dt><dd>Python built-in <code>http.server</code> (zero external dependencies)</dd>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODALS (FOLDER PICKER + FILE DETAILS)
+       ================================================================ -->
+  <div id="pickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="pickerTitle">Browse Folder</h2>
+          <p class="muted-text">Double-click a folder to open it, or choose a quick location.</p>
+        </div>
+        <button id="pickerCloseX" class="btn-icon" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="pickerQuickLocs" class="chips-wrap"></div>
+        <div class="folder-nav-row">
+          <button id="pickerUpBtn" class="btn" type="button">Up</button>
+          <input id="pickerCurrentInput" class="text-input" type="text" readonly />
+        </div>
+        <div id="pickerList" class="picker-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="pickerCancelBtn" class="btn" type="button">Cancel</button>
+        <button id="pickerConfirmBtn" class="btn btn-primary" type="button">Select This Folder</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="detailsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="detailsTitle">File Details</h2>
+          <p id="detailsSubtitle" class="muted-text"></p>
+        </div>
+        <button id="detailsCloseX" class="btn-icon" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-box">
+          <h4>Metadata</h4>
+          <dl id="detailsMetaGrid" class="info-dl"></dl>
+        </div>
+        <div class="detail-box">
+          <h4>Permissions Analysis</h4>
+          <dl id="detailsPermGrid" class="info-dl"></dl>
+          <p id="detailsPermNote" class="muted-text"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="detailsOpenFolderBtn" class="btn" type="button">Open Containing Folder</button>
+        <button id="detailsCloseBtn" class="btn btn-primary" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
